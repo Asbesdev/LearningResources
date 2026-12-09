@@ -1,0 +1,372 @@
+<svg id="svg-root" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="none">
+  <title>HypeStudy</title>
+  <desc>
+    Create flashcards, take quizzes, track your progress with advanced analytics, and master any subject with confidence.
+
+          ___         ___                       ___           ___           ___           ___
+         /  /\       /  /\          ___        /  /\         /  /\         /  /\         /__/\
+        /  /::\     /  /:/_        /  /\      /  /:/_       /  /::|       /  /::\        \  \:\
+       /  /:/\:\   /  /:/ /\      /  /:/     /  /:/ /\     /  /:/:|      /  /:/\:\        \__\:\
+      /  /:/~/:/  /  /:/ /:/_    /  /:/     /  /:/ /:/_   /  /:/|:|__   /  /:/~/::\   ___ /  /::\
+     /__/:/ /:/  /__/:/ /:/ /\  /  /::\    /__/:/ /:/ /\ /__/:/ |:| /\ /__/:/ /:/\:\ /__/\  /:/\:\
+     \  \:\/:/   \  \:\/:/ /:/ /__/:/\:\   \  \:\/:/ /:/ \__\/  |:|/:/ \  \:\/:/__\/ \  \:\/:/__\/
+      \  \::/     \  \::/ /:/  \__\/  \:\   \  \::/ /:/      |  |:/:/   \  \::/       \  \::/
+       \  \:\      \  \:\/:/        \  \:\   \  \:\/:/       |  |::/     \  \:\        \  \:\
+        \  \:\      \  \::/          \__\/    \  \::/        |  |:/       \  \:\        \  \:\
+         \__\/       \__\/                     \__\/         |__|/         \__\/         \__\/
+  </desc>
+
+  <style>
+    html, body, svg#svg-root {
+      height: 100dvh;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+      background-color: #020810;
+      position: relative;
+    }
+
+    #root {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100dvh !important;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+      z-index: 1;
+      background-color: #020810;
+    }
+
+    .education-is-key {
+      display: none !important;
+    }
+
+    html[data-pz-play-ads="1"] [data-pz-forced-anchor="1"],
+    html[data-pz-play-ads="1"] [data-pz-side-rail],
+    html[data-pz-play-ads="1"] [data-pz-home-banner],
+    html[data-pz-play-ads="1"] [data-reviq-sticky-ad],
+    html[data-pz-play-ads="1"] .pz-side-l,
+    html[data-pz-play-ads="1"] .pz-side-r,
+    html[data-pz-play-ads="1"] #pz-anchor {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    html[data-pz-adfree="1"] [data-ad],
+    html[data-pz-adfree="1"] [data-pz-ad-slot],
+    html[data-pz-adfree="1"] [data-ad-slot],
+    html[data-pz-adfree="1"] [data-pz-forced-anchor="1"],
+    html[data-pz-adfree="1"] [data-pz-side-rail],
+    html[data-pz-adfree="1"] [data-pz-home-banner],
+    html[data-pz-adfree="1"] [data-reviq-sticky-ad],
+    html[data-pz-adfree="1"] .pz-side-l,
+    html[data-pz-adfree="1"] .pz-side-r,
+    html[data-pz-adfree="1"] #pz-anchor,
+    html[data-pz-adfree="1"] #pz-break-skip,
+    html[data-pz-adfree="1"] #goog_rewarded,
+    html[data-pz-adfree="1"] #google_vignette,
+    html[data-pz-adfree="1"] [data-pz-video],
+    html[data-pz-adfree="1"] [data-pz-sky],
+    html[data-pz-adfree="1"] [data-pz-side-x],
+    html[data-pz-adfree="1"] [data-pz-side-fb] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    [data-pz-content-ad="1"] {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .pz-side-l,
+    .pz-side-r {
+      display: none;
+      overflow: hidden;
+    }
+
+    #pz-anchor {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10000002;
+      width: min(1000px, 100%);
+      height: 100px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    [data-reviq-sticky-ad] #pz-anchor {
+      position: static;
+      left: auto;
+      right: auto;
+      top: auto;
+      bottom: auto;
+      width: auto;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      z-index: auto;
+      margin: 3px 0 0;
+      pointer-events: auto;
+    }
+  </style>
+
+  
+  <g id="svg-surface">
+    <rect x="0" y="0" width="1200" height="800" fill="#020810" />
+  </g>
+
+  <script>
+    (function () {
+      var XHTML_NS = "http://www.w3.org/1999/xhtml";
+      var SVG_NS = "http://www.w3.org/2000/svg";
+
+      function buildDomShell() {
+        var docEl = document.documentElement;
+        if (!docEl.getAttribute("lang")) docEl.setAttribute("lang", "en");
+
+        var root = document.getElementById("root");
+        if (!root) {
+          root = document.createElementNS(XHTML_NS, "div");
+          root.id = "root";
+          docEl.appendChild(root);
+        }
+
+        if (!document.querySelector(".education-is-key")) {
+          var seo = document.createElementNS(XHTML_NS, "div");
+          seo.className = "education-is-key";
+          seo.setAttribute("aria-hidden", "true");
+          seo.innerHTML =
+            "&lt;h1&gt;HypeStudy&lt;/h1&gt;" +
+            "&lt;p&gt;Study tools for students — flashcards, quizzes, notes, and progress tracking in one place.&lt;/p&gt;" +
+            "&lt;section&gt;&lt;h2&gt;Subjects&lt;/h2&gt;&lt;p&gt;Mathematics, Science, English, History, Literature, Biology, Chemistry, Physics, Computer Science, and more.&lt;/p&gt;&lt;/section&gt;" +
+            "&lt;section&gt;&lt;h2&gt;Study tools&lt;/h2&gt;&lt;p&gt;Flashcards, practice quizzes, study guides, notes, and interactive lessons for exam prep.&lt;/p&gt;&lt;/section&gt;";
+          docEl.appendChild(seo);
+        }
+
+        var slots = [
+          { cls: "pz-side-l", ad: "left-rail-1", id: null },
+          { cls: "pz-side-r", ad: "right-rail-1", id: null },
+          { cls: null, ad: "interstitial-1", id: null },
+          { cls: null, ad: "anchor", id: "pz-anchor" }
+        ];
+
+        for (var i = 0; i &lt; slots.length; i++) {
+          var cfg = slots[i];
+          if (cfg.id &amp;&amp; document.getElementById(cfg.id)) continue;
+          if (!cfg.id &amp;&amp; document.querySelector('[data-ad="' + cfg.ad + '"]')) continue;
+          var el = document.createElementNS(XHTML_NS, "div");
+          if (cfg.id) el.id = cfg.id;
+          if (cfg.cls) el.className = cfg.cls;
+          el.setAttribute("data-ad", cfg.ad);
+          docEl.appendChild(el);
+        }
+      }
+
+      function initMigrationGate() {
+        var k = String.fromCharCode(112, 122, 45, 101, 103);
+        var g = "dl13";
+        try {
+          var u = new URL(location.href);
+          if (u.searchParams.get("_eg") === g) {
+            u.searchParams.delete("_eg");
+            history.replaceState(null, "", u.pathname + u.search + u.hash);
+            try {
+              localStorage.setItem(k, g);
+            } catch (e) {}
+            window.__PZ_EG__ = g;
+            return;
+          }
+          if (localStorage.getItem(k) === g) {
+            window.__PZ_EG__ = g;
+            return;
+          }
+        } catch (e) {
+          return;
+        }
+        window.__pzEgMig = 1;
+        window.__PZ_EG__ = g;
+        try {
+          indexedDB.deleteDatabase(String.fromCharCode(36, 118, 111, 108, 116, 101, 100, 103, 101));
+        } catch (e) {}
+        var jobs = [];
+        if (navigator.serviceWorker) {
+          jobs.push(
+            navigator.serviceWorker.getRegistrations().then(function (rs) {
+              return Promise.all(
+                rs.map(function (r) {
+                  return r.unregister();
+                })
+              );
+            })
+          );
+        }
+        if (window.caches) {
+          jobs.push(
+            caches.keys().then(function (ks) {
+              return Promise.all(
+                ks.map(function (x) {
+                  return caches.delete(x);
+                })
+              );
+            })
+          );
+        }
+        var done = 0;
+        function finish() {
+          if (done) return;
+          done = 1;
+          try {
+            localStorage.setItem(k, g);
+          } catch (e) {}
+          var n = new URL(location.href);
+          n.searchParams.set("_eg", g);
+          location.replace(n.pathname + n.search + n.hash);
+        }
+        Promise.all(jobs)
+          .catch(function () {})
+          .then(finish);
+        setTimeout(finish, 1200);
+      }
+
+      function initAnalytics() {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", "G-SHE360M0YP", { send_page_view: true, transport_type: "beacon" });
+
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var j = d.createElementNS ? d.createElementNS(XHTML_NS, "script") : d.createElement(s);
+          var dl = l !== "dataLayer" ? "&amp;l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          d.documentElement.appendChild(j);
+        })(window, document, "script", "dataLayer", "GTM-WPH7NCG4");
+      }
+
+      function initAdGate() {
+        window.reviq = window.reviq || [];
+        var CACHE_KEY = "pz-adfree";
+
+        function mark(free) {
+          window.__pzAdFree = !!free;
+          try {
+            if (free) document.documentElement.setAttribute("data-pz-adfree", "1");
+            else document.documentElement.removeAttribute("data-pz-adfree");
+          } catch (e) {}
+          try {
+            sessionStorage.setItem(CACHE_KEY, free ? "1" : "0");
+          } catch (e) {}
+          return !!free;
+        }
+
+        function scrubShell() {
+          mark(true);
+          try {
+            var nodes = document.querySelectorAll(
+              "[data-ad], .pz-side-l, .pz-side-r, #pz-anchor, [data-pz-video], [data-pz-sky]"
+            );
+            for (var i = 0; i &lt; nodes.length; i++) {
+              nodes[i].removeAttribute("data-ad");
+              nodes[i].setAttribute("data-pz-ad-scrubbed", "1");
+            }
+          } catch (e) {}
+          try {
+            var scripts = document.querySelectorAll(
+              'script[data-pz-slot-net], script[src="/ad.js"], script[src*="pz-home-rails"]'
+            );
+            for (var j = 0; j &lt; scripts.length; j++) {
+              try {
+                scripts[j].remove();
+              } catch (e) {}
+            }
+          } catch (e) {}
+        }
+
+        function loadAds() {
+          if (window.__pzAdFree) return;
+          if (document.querySelector('script[data-pz-slot-net="1"]')) return;
+          var s = document.createElementNS(XHTML_NS, "script");
+          s.src = "/ad.js";
+          s.defer = true;
+          s.dataset.pzSlotNet = "1";
+          document.documentElement.appendChild(s);
+        }
+
+        function loadRails() {
+          if (window.__pzAdFree) return;
+          if (document.querySelector('script[src*="pz-home-rails"]')) return;
+          var s = document.createElementNS(XHTML_NS, "script");
+          s.src = "/pz-home-rails.js?v=145";
+          document.documentElement.appendChild(s);
+        }
+
+        function enableAds() {
+          mark(false);
+          loadAds();
+          loadRails();
+        }
+
+        var cached = null;
+        try {
+          cached = sessionStorage.getItem(CACHE_KEY);
+        } catch (e) {}
+        if (cached === "1") scrubShell();
+        else if (cached === "0") enableAds();
+
+        window.__pzAdGate = fetch("/api/ads/status", {
+          credentials: "include",
+          cache: "no-store",
+        })
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (d) {
+            var free = !!(d &amp;&amp; d.adFree === true);
+            if (free) {
+              scrubShell();
+            } else if (cached !== "0") {
+              enableAds();
+            } else {
+              mark(false);
+            }
+            return free;
+          })
+          .catch(function () {
+            if (cached === "1") return true;
+            if (cached !== "0") enableAds();
+            return false;
+          });
+      }
+
+      function mountAppEntry() {
+        if (document.querySelector('script[data-hypestudy-entry="1"]')) return;
+        var entry = document.createElementNS(XHTML_NS, "script");
+        entry.type = "module";
+        entry.src = "/src/main.tsx";
+        entry.dataset.hypestudyEntry = "1";
+        document.documentElement.appendChild(entry);
+      }
+
+      buildDomShell();
+      initMigrationGate();
+      initAnalytics();
+      initAdGate();
+      mountAppEntry();
+    })();
+  </script>
+</svg>
