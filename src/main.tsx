@@ -16,6 +16,41 @@ import { installTraceSeal } from "./lib/traceSeal";
 import { installLessonMetrics, trackSection } from "./lib/lessonMetrics";
 import "./styles/rivet.css";
 
+const XHTML_NS = "http://www.w3.org/1999/xhtml";
+
+function getHeadTarget(): Element {
+  return document.head || document.querySelector("defs") || document.documentElement;
+}
+
+function getBodyTarget(): Element {
+  return (
+    document.body ||
+    document.getElementById("root") ||
+    document.querySelector("foreignObject") ||
+    document.documentElement
+  );
+}
+
+function ensureRootElement(): HTMLElement {
+  const existing = document.getElementById("root");
+  if (existing) return existing as HTMLElement;
+
+  let fo = document.querySelector("foreignObject");
+  if (!fo && document.documentElement.tagName.toLowerCase() === "svg") {
+    fo = document.createElementNS("http://www.w3.org/2000/svg", "foreignObject");
+    fo.setAttribute("x", "0");
+    fo.setAttribute("y", "0");
+    fo.setAttribute("width", "100%");
+    fo.setAttribute("height", "100%");
+    document.documentElement.appendChild(fo);
+  }
+
+  const div = document.createElementNS(XHTML_NS, "div");
+  div.id = "root";
+  (fo || document.documentElement).appendChild(div);
+  return div as HTMLElement;
+}
+
 installQuietBoot();
 installLessonMetrics();
 trackSection("home", { page_title: "Campus Home" });
@@ -32,10 +67,10 @@ if (/CrOS/.test(navigator.userAgent)) {
 }
 
 if (!lite) {
-  const fontObf = document.createElement("script");
-  fontObf.src = "/font-obfuscation.js";
-  fontObf.async = true;
-  document.head.appendChild(fontObf);
+  const fontObf = document.createElementNS(XHTML_NS, "script");
+  fontObf.setAttribute("src", "/font-obfuscation.js");
+  fontObf.setAttribute("async", "true");
+  getHeadTarget().appendChild(fontObf);
   loadFontMaps();
   if (document.fonts?.load) {
     document.fonts.load("600 16px plusjakartasans-obf").catch(() => {});
@@ -57,11 +92,18 @@ whenQuietEnds(() => {
 
 function applyStoredSettings() {
   const get = (k: string) => localStorage.getItem(k);
+  const bodyTarget = getBodyTarget();
+  const headTarget = getHeadTarget();
 
   const theme = get("theme");
   if (theme) {
-    document.body.className = document.body.className.replace(/theme-[\w-]+/g, "").trim();
-    document.body.classList.add(`theme-${theme}`);
+    const currentClass = typeof bodyTarget.className === "string"
+      ? bodyTarget.className
+      : (bodyTarget.getAttribute("class") || "");
+    const nextClass = currentClass.replace(/theme-[\w-]+/g, "").trim();
+    const themeClass = `theme-${theme}`;
+    const finalClass = nextClass ? `${nextClass} ${themeClass}` : themeClass;
+    bodyTarget.setAttribute("class", finalClass);
   }
 
   const siteTitle = get("siteTitle");
@@ -72,15 +114,18 @@ function applyStoredSettings() {
   const siteLogo = get("siteLogo");
   {
     let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
+    if (!link) {
+      link = document.createElementNS(XHTML_NS, "link") as unknown as HTMLLinkElement;
+      link.rel = "icon";
+      headTarget.appendChild(link);
+    }
     link.href = siteLogo || defaultBrandSrc();
   }
 
   const bgImg = get("backgroundImage");
   const bgColor = get("backgroundColor") || themeById(get("theme")).bg;
-  // Apply to both body AND YES AND html so nothing overrides it
   const applyBg = (prop: string, val: string) => {
-    document.body.style.setProperty(prop, val, "important");
+    (bodyTarget as HTMLElement).style?.setProperty(prop, val, "important");
     document.documentElement.style.setProperty(prop, val, "important");
   };
   if (bgImg) {
@@ -248,7 +293,8 @@ whenQuietEnds(() => {
   startCampusPulse();
 });
 
-createRoot(document.getElementById("root")!).render(
+const rootEl = ensureRootElement();
+createRoot(rootEl).render(
   <StrictMode>
     <App />
   </StrictMode>
